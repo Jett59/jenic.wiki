@@ -18,19 +18,19 @@ The algorithm for seperating the tokens is as follows:
 1. Iterate through all of the chars in the input string.
 2. If the token type == string:
     - If the current char is backslash \(\\\) skip the next char and continue. This allows for escaping quotes inside strings.
-    - If the current char is a quote \(single or double\):
+    - If the current char is a quote \(single or double\) \(string terminator\):
         + Add the current token to the list of tokens.
         + Create a new token for the next iteration with token type == null.
-        + Continue.
+        + Continue. This makes sure that the token type calculation does not use the string terminator.
     - Else: add the current char to the token.
 3. If the token type != null:
-    - If any of the following are true:
+    - If any of the following termination conditions are true:
         + The current char is a space, tab or new line,
-        + The type is structure and the current char is not in the list of structure elements,
+        + The type is structure and the current char is not in the list of structure elements \(structure elements may be up close\),
         + The type is not structure and the current char is in the list of structure elements,
-        + The type is operator and the current char is not in the list of operators,
-        + The type is not operator and the current char is in the list of operators or,
-        + The current char is a quote.
+        + The type is operator and the current char is not in the list of operators \(Operators may be up close\),
+        + The type is not operator and the current char is in the list of operators, or
+        + The current char is a quote \(strings may be up close\).
     - Then:
         + Add the current token to the list of tokens.
         + Create a new token for the next iteration with token type == null.
@@ -46,11 +46,12 @@ The algorithm for seperating the tokens is as follows:
         + Add the current char to the token.
     - If the current char is a quote:
         + Set the token type to string.
+        + Don't add the current char to the token since string tokens do not include the surrounding quotes.
     - If the current char is in the list of structure elements:
         + Set the token type to structure.
         + Add the current char to the token.
         + Add the token to the list of tokens.
-        + Create a new token for the next iteration with token type == null.
+        + Create a new token for the next iteration with token type == null \(structure tokens only include one element\).
     - If the current char is in the list of operators:
         + Set the token type to operator.
         + Add the current char to the token.
