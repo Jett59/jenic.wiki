@@ -49,6 +49,8 @@ The algorithm for seperating the tokens is as follows:
     - If the current char is in the list of structure elements:
         + Set the token type to structure.
         + Add the current char to the token.
+        + Add the token to the list of tokens.
+        + Create a new token for the next iteration with token type == null.
     - If the current char is in the list of operators:
         + Set the token type to operator.
         + Add the current char to the token.
