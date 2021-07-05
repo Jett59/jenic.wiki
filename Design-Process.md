@@ -26,8 +26,7 @@ The algorithm for seperating the tokens is as follows:
 3. If the token type != null:
     - If any of the following termination conditions are true:
         + The current char is a space, tab or new line,
-        + The type is structure and the current char is not in the list of structure elements \(structure elements may be up close\),
-        + The type is not structure and the current char is in the list of structure elements,
+        + The current char is in the list of structure elements \(at this point, no tokens will have token type == structure\),
         + The type is operator and the current char is not in the list of operators \(Operators may be up close\),
         + The type is not operator and the current char is in the list of operators, or
         + The current char is a quote \(strings may be up close\).
