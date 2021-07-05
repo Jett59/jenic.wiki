@@ -62,4 +62,23 @@ The algorithm for seperating the tokens is as follows:
             * Throw an exception \(unterminated string\).
         - Add the token to the list of tokens.
 
+Structure elements are any of the following:
+
+- Commas \(,\)
+- Parentheses \(\(\)\)
+- Braces \(\{\}\)
+- semicolons \(;\)
+
+Operators are any of the following:
+
+- Plus \(+\)
+- Minus \(-\)
+- Slash \(/\)
+- asterisck \(*\)
+- Percent \(%\)
+- Equals \(=\)
+- Exclamation mark \(!\)
+- Pipe \(|\)
+- ampersand \(&\)
+
 This algorithm is implemented in [lib/lexer/lexer.cpp](https://github.com/jett59/jenic/tree/master/lib/lexer/lexer.cpp).
