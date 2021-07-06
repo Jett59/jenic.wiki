@@ -1,19 +1,36 @@
 # Design Process
+
 ## Introduction
+
 This page documents the design process of the Jenic language.
+
 ## The Project
+
 Jenic is written in C++. It uses CMake as a build system to be able to support multiple build systems better and to save time writing clean Makefiles.
 The project structure was loosely based on the structure of the LLVM project. It has a lib directory for libraries, and a tools directory for executables. LLVM also uses CMake.
+
 ## The Pipeline
 
 **This section only details the parts of the pipeline currently implemented.**
 
 ### The Lexer
-The lexer \(or tokenizer\) is the part of the pipeline responsible for breaking down the source code into chunks, called tokens.
 
-The Jenic lexer can be found under [lib/lexer](https://github.com/Jett59/jenic/tree/master/lib/lexer).
+The lexer \(or tokenizer\) is the part of the pipeline responsible for breaking down the source code into chunks, called tokens. It has a set of rules which govern some of the basic syntax of the language, such as what operators are supported and how parentheses are handled.
 
-The algorithm for seperating the tokens is as follows:
+#### The rules
+
+The rules used for the jenic lexer are as follows:
+
+- All tokens are terminated by spaces, tabs and new lines.
+- Numbers start with a digit \(0-9\).
+- Strings start and end with a single \('\) or double \("\) quote. The quotes are not included in the token.
+- Identifiers start with an alphabetic character or underscore \(_\).
+- Structure elements are single characters and denote a token which is used for structuring the code \(;\(\)\{\},\). These may be up close with other tokens such as numbers and identifiers, and therefore terminate them.
+- Operators are groups of adjacent characters used for operating on values \(+-/*%=!|&\). They may be up close with other tokens, such as numbers and identifiers, and therefore terminate them.
+
+With these rules in mind, the following algorithm was created:
+
+#### The Algorithm
 
 1. Iterate through all of the chars in the input string.
 2. If the token type == string:
@@ -66,23 +83,4 @@ The algorithm for seperating the tokens is as follows:
             * Throw an exception \(unterminated string\).
         - Add the token to the list of tokens.
 
-Structure elements are any of the following:
-
-- Commas \(,\)
-- Parentheses \(\(\)\)
-- Braces \(\{\}\)
-- semicolons \(;\)
-
-Operators are any of the following:
-
-- Plus \(+\)
-- Minus \(-\)
-- Slash \(/\)
-- asterisck \(*\)
-- Percent \(%\)
-- Equals \(=\)
-- Exclamation mark \(!\)
-- Pipe \(|\)
-- ampersand \(&\)
-
-This algorithm is implemented in [lib/lexer/lexer.cpp](https://github.com/jett59/jenic/tree/master/lib/lexer/lexer.cpp).
+The code for this algorithm can be found in [lib/lexer/lexer.cpp](https://github.com/jett59/jenic/tree/master/lib/lexer/lexer.cpp).
