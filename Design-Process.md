@@ -17,7 +17,11 @@ The algorithm for seperating the tokens is as follows:
 
 1. Iterate through all of the chars in the input string.
 2. If the token type == string:
-    - If the current char is backslash \(\\\) skip the next char and continue. This allows for escaping quotes inside strings.
+    - If the current char is backslash \(\\\) \(to be able to escape quotes such as "This is a quote: \""\):
+        + Add the current char to the token.
+        + Add the next char to the token \(Otherwise the next character would be skipped\).
+        + Skip the next character.
+        + Continue to the next iteration.
     - If the current char is a quote \(single or double\) \(string terminator\):
         + Add the current token to the list of tokens.
         + Create a new token for the next iteration with token type == null.
