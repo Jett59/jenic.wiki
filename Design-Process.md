@@ -2,7 +2,7 @@
 
 This page documents the design process of the Jenic language.
 
-## The Project
+### The Project
 
 Jenic is written in C++. It uses CMake as a build system to be able to support multiple build systems better and to save time writing clean Makefiles.
 The directory structure consists of a lib directory for libraries, such as the lexer and parser, and a directory for executables called tools.
@@ -82,3 +82,67 @@ With these rules in mind, the following algorithm was created:
         - Add the token to the list of tokens.
 
 The code for this algorithm can be found in [lib/lexer/lexer.cpp](https://github.com/jett59/jenic/tree/master/lib/lexer/lexer.cpp).
+
+### The parser
+
+The parser is the part of the pipeline responsible for giving structure to the tokens comming out of the lexer. It handles, for example, how arguments are defined for a function or how to create a variable.
+
+#### The Algorithm
+
+**This only details the process for the currently supported statement types.**
+
+Note:
+
+The index in this algorithm is shared by all of the steps, and therefore is used to communicate between steps.
+
+##### Finding the Statement Type
+
+- If the first token is an identifier:
+    + If the next token is an identifier:
+        * If the next token is a '(': The statement is a function definition or declaration.
+    + If the identifier's value is 'return': The statement is a return statement.
+- Else: throw an exception \(unknown statement type\).
+
+The implementation of this is at [lib/parser/syntax/type.cpp](https://github.com/Jett59/jenic/tree/master/lib/parser/syntax/type.cpp).
+
+##### Parsing function definitions\/declarations
+
+1. Save the first token \(type\).
+2. Save the second token \(name\).
+3. Iterate through all of the tokens from the third token \('\(' character\).
+    - If the token == '\)': stop iterating.
+    - Save the token one past the current index \(argument type\).
+    - If the argument type == '\)' \(no arguments\): stop iterating.
+    - Save the token after the argument type \(argument name\).
+    - Set the index for the next iteration to the current index + three \(the next iteration will start on either a ',' or a '\)'\).
+4. If the token after the end of the arguments list == '{': Parse from the end of the arguments list + one \('{' character\) \(function body\).
+
+You can see this algorithm implemented in [lib/parser/syntax/function.cpp](https://github.com/Jett59/jenic/tree/master/lib/parser/syntax/function.cpp).
+
+##### Parsing return statements
+
+1. Parse the expression one token past the beginning of the statement \(skipping the 'return' key word\) \(the return value\).
+
+This is implemented in [lib/parser/syntax/return.cpp](https://github.com/Jett59/jenic/tree/master/lib/parser/syntax/return.cpp).
+
+##### Parsing Expressions
+
+**This feature is not complete yet.**
+
+1. If the current token is a string or number: return a value object of the current token and increment the index by one.
+2. Else: throw an exception \(unknown expression type\).
+
+The implementation for this can be found under [lib/parser/syntax/value.cpp](https://github.com/Jett59/jenic/tree/master/lib/parser/syntax/value.cpp).
+
+##### Parsing a list of tokens
+
+This is where parsing begins.
+
+1. Iterate through all of the tokens.
+    - Find the statement type \(see above\).
+        + If the statement type is function: parse function definition/declaration \(see above\).
+        + If the type is return: parse return \(see above\).
+        + Else: throw an exception \(unknown statement type\).
+    - Increment the index.
+
+This is implemented in [lib/parser/parser.cpp](https://github.com/Jett59/jenic/tree/master/lib/parser/parser.cpp).
