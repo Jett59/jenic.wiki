@@ -130,9 +130,10 @@ This is implemented in [lib/parser/syntax/return.cpp](https://github.com/Jett59/
 **This feature is not complete yet.**
 
 1. If the current token is a string or number: return a value object of the current token and increment the index by one.
-2. Else: throw an exception \(unknown expression type\).
+2. If the current token is an identifier: return a reference object of the current token and increment the index by one.
+3. Else: throw an exception \(unknown expression type\).
 
-The implementation for this can be found under [lib/parser/syntax/value.cpp](https://github.com/Jett59/jenic/tree/master/lib/parser/syntax/value.cpp).
+The implementation for this can be found under [lib/parser/syntax/expression.cpp](https://github.com/Jett59/jenic/tree/master/lib/parser/syntax/expression.cpp).
 
 ##### Parsing a list of tokens
 
