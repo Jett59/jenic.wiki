@@ -1,6 +1,6 @@
 ## Introduction
 
-This page documents the design process of the Jenic language.
+This page documents the design of the Jenic language.
 
 ### The Project
 
@@ -146,3 +146,22 @@ This is where parsing begins.
     - Increment the index.
 
 This is implemented in [lib/parser/parser.cpp](https://github.com/Jett59/jenic/tree/master/lib/parser/parser.cpp).
+
+### The collector
+
+This is the smallest part of the pipeline. It separates the statements from the parser into three groups:
+
+* Variables
+* Constants
+* Functions
+
+These all appear on the root of the file \(not under any function\).
+
+#### The algorithm
+
+**Note that this only details the currently supported types of statement.**
+
+1. Iterate over all of the statements.
+2. If the statement type is function:
+    * Add the statement to the list of functions.
+3. Else: throw an exception \(Not allowed at the root of the file\).
